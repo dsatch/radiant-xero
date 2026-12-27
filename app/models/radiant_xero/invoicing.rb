@@ -96,7 +96,7 @@ module RadiantXero
     def create_invoice(order)
       reader = order.reader or raise ArgumentError, "the order has no member"
       invoice = builder.build(draft(order), term: term(order), contact_id: contact_id_for(reader), invoice_number: order.id,
-                                                  reference: I18n.t("radiant_xero.invoice_reference", id: reader.membership_id),
+                                                  reference: I18n.t("radiant_xero.invoice_reference", id: reader.member_number),
                                                   today: (order.created_at || Time.current).to_date)
       raise ArgumentError, "the order has no lines" if invoice.line_items.empty?
 

@@ -120,7 +120,7 @@ module RadiantXero
       contact = @xero.created_contacts.first
       assert_equal ["Ann Smith", "ann@example.nz", "07 123 4567"], [contact.name, contact.email_address, contact.phones.first.phone_number]
       assert_equal contact.contact_id, @ann.reload.xero_id
-      assert_equal [order.id.to_s, "Member ID #{@ann.membership_id}"], [invoice.invoice_number, invoice.reference]
+      assert_equal [order.id.to_s, "Member ID #{@ann.member_number}"], [invoice.invoice_number, invoice.reference]
       assert_equal order.created_at.to_date, invoice.date
       assert_equal order.calculate_amount, invoice.line_items.sum { _1.unit_amount * _1.quantity }
       assert_includes invoice.line_items.map(&:account_code), "4-1610"
