@@ -1,0 +1,10 @@
+<%# The reader's Xero contact, on their edit page after their membership
+    fields, as before. %>
+<p>
+  <%= f.label :xero_id, t("radiant_xero.reader.xero_id") %>
+  <%= f.text_field :xero_id, disabled: true %>
+  <% if @reader.xero_id.blank? && @reader.persisted? %>
+    <%# A link that posts (Turbo), as it sits inside the reader's form. %>
+    <%= link_to t("radiant_xero.reader.fetch"), admin_reader_xero_contact_path(@reader), data: { turbo_method: :post } %>
+  <% end %>
+</p>
