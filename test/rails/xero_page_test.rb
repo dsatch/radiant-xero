@@ -131,6 +131,19 @@ module RadiantXero
       assert_equal 1, @xero.created_contacts.size
     end
 
+    test "an order somebody else pays is invoiced to them, for the member" do
+      connect
+      acme = RadiantReader::Reader.create!(forename: "Pat", surname: "Accounts", email: "pat@example.nz", password: "Pinewood7",
+                                           password_confirmation: "Pinewood7", post_line1: "9 Mill Lane", post_city: "Rotorua", postcode: "3010")
+      paid_for = M::SpecialCase.create!(name: "Employer pays", paid_by_another: true, payer: acme)
+      M::ReaderSpecialCase.create!(reader: @ann, special_case: paid_for)
+      invoice = @xero.invoices.fetch(order_for_this_year.xero_id)
+      assert_equal ["Pat Accounts"], @xero.created_contacts.map(&:name)
+      assert_equal acme.reload.xero_id, invoice.contact.contact_id
+      assert_equal "Member ID #{@ann.member_number}, Ann Smith", invoice.reference
+      assert_nil @ann.reload.xero_id
+    end
+
     test "an order that can't be sent is made anyway, and waits on the Xero page" do
       order = order_for_this_year
       assert_nil order.xero_id, "no connection"

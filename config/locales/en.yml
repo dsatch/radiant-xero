@@ -9,6 +9,8 @@ en:
     # Each invoice's reference in Xero, as before (not the member ID
     # label, so references stay the same).
     invoice_reference: "Member ID %{id}"
+    # When somebody else pays, their invoice says who it's for.
+    payer_invoice_reference: "Member ID %{id}, %{name}"
     reader:
       xero_id: "Xero Contact ID"
       fetch: "Fetch from Xero.."
